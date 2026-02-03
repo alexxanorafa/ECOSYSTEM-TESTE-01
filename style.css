@@ -1,75 +1,77 @@
+:root {
+    --bg-gradient-start: #0f2027;
+    --bg-gradient-end: #203a43;
+    --text-color: #f5f5f7;
+    --link-shadow: rgba(140, 160, 255, 0.6);
+}
+
 html, body {
     margin: 0;
     padding: 0;
-    overflow: hidden; /* Strict no-scroll */
-    background: #02030a;
-    font-family: "Cormorant Garamond", serif; /* Enforcing the poetic font globally */
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--bg-gradient-start), var(--bg-gradient-end));
+    font-family: system-ui, sans-serif;
+    transition: background 3s ease;
 }
 
 #ecosystem-container {
     position: fixed;
     inset: 0;
-    /* The background is now controlled via CSS variables updated by JS */
-    background: radial-gradient(circle at center, var(--bg-center) 0%, var(--bg-edge) 80%);
-    transition: background 3s ease-in-out; /* Smooth transition when time updates */
     overflow: hidden;
-    z-index: 1;
 }
 
 canvas {
     display: block;
-    position: absolute;
-    top: 0;
-    left: 0;
-    z-index: 2;
 }
 
-/* Labels */
+/* Labels das apps */
 .app-label {
     position: absolute;
-    color: var(--text-color, #f5f5f7);
+    color: #f5f5f7;
     pointer-events: auto;
-    transform: translate(-50%, -50%) scale(0.9);
+    transform: translate(-50%, -50%);
     text-align: center;
-    width: 180px; /* Fixed width to prevent wrapping jitters */
-    cursor: pointer;
-    transition: 
-        opacity 0.3s cubic-bezier(0.25, 1, 0.5, 1),
-        transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), /* Elastic bounce */
-        text-shadow 0.3s ease;
-    opacity: 0.6;
-    user-select: none;
+    max-width: 220px;
+    cursor: none;
+    transition: transform 0.18s ease-out, opacity 0.18s ease-out, text-shadow 0.18s ease-out;
+    opacity: 0.8;
 }
 
 .app-title {
-    font-family: "Cormorant Garamond", serif;
-    font-size: 16px; 
-    font-weight: 500;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    text-shadow: 0 0 5px rgba(255, 255, 255, 0.2);
+    font-family: "Cormorant Garamond", "EB Garamond", serif;
+    font-size: 18px;
+    letter-spacing: 0.04em;
+    text-shadow: 0 0 10px rgba(140, 160, 255, 0.6);
+    white-space: nowrap;
+    padding: 8px 12px;
+    border-radius: 4px;
 }
 
 .app-label.hovered {
     opacity: 1;
-    transform: translate(-50%, -50%) scale(1.3); /* Significant zoom */
-    z-index: 100;
+    transform: translate(-50%, -50%) scale(1.08);
+    text-shadow: 0 0 18px rgba(180, 200, 255, 0.9);
+    background: rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(2px);
 }
 
-.app-label.hovered .app-title {
-    text-shadow: 0 0 15px var(--glow-color, rgba(180, 200, 255, 0.9));
-}
-
-/* Mouse Particle */
+/* Partícula do rato */
 #mouse-particle {
     position: fixed;
-    width: 30px; /* Larger influence area visually */
-    height: 30px;
+    width: 14px;
+    height: 14px;
     border-radius: 50%;
     pointer-events: none;
-    background: radial-gradient(circle, rgba(255,255,255,0.8) 0%, transparent 70%);
-    mix-blend-mode: overlay;
+    mix-blend-mode: screen;
+    background: radial-gradient(circle, #b0c4ff 0%, #5f7bff 40%, transparent 70%);
+    opacity: 0.9;
     transform: translate(-50%, -50%);
-    z-index: 999;
-    transition: width 0.2s, height 0.2s;
+}
+
+/* Responsividade */
+@media (max-width: 600px) {
+    .app-title {
+        font-size: 14px;
+        padding: 4px 8px;
+    }
 }
